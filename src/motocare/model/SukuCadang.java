@@ -1,50 +1,36 @@
 package motocare.model;
 
 import java.math.BigDecimal;
-import java.time.LocalDateTime;
 
 public class SukuCadang {
     private int id;
-    private String kodePart;
-    private String namaPart;
-    private String kategori;
-    private BigDecimal hargaBeli;
+    private String kodeBarang;
+    private String namaBarang;
     private BigDecimal hargaJual;
     private int stok;
     private int stokMinimum;
-    private LocalDateTime diperbaruiPada;
 
     public SukuCadang() {
     }
 
-    public SukuCadang(int id, String kodePart, String namaPart, String kategori,
-                      BigDecimal hargaBeli, BigDecimal hargaJual, int stok,
-                      int stokMinimum, LocalDateTime diperbaruiPada) {
+    public SukuCadang(int id, String kodeBarang, String namaBarang,
+                      BigDecimal hargaJual, int stok, int stokMinimum) {
         this.id = id;
-        this.kodePart = kodePart;
-        this.namaPart = namaPart;
-        this.kategori = kategori;
-        this.hargaBeli = hargaBeli;
+        this.kodeBarang = kodeBarang;
+        this.namaBarang = namaBarang;
         this.hargaJual = hargaJual;
         this.stok = stok;
         this.stokMinimum = stokMinimum;
-        this.diperbaruiPada = diperbaruiPada;
     }
 
     public int getId() { return id; }
     public void setId(int id) { this.id = id; }
 
-    public String getKodePart() { return kodePart; }
-    public void setKodePart(String kodePart) { this.kodePart = kodePart; }
+    public String getKodeBarang() { return kodeBarang; }
+    public void setKodeBarang(String kodeBarang) { this.kodeBarang = kodeBarang; }
 
-    public String getNamaPart() { return namaPart; }
-    public void setNamaPart(String namaPart) { this.namaPart = namaPart; }
-
-    public String getKategori() { return kategori; }
-    public void setKategori(String kategori) { this.kategori = kategori; }
-
-    public BigDecimal getHargaBeli() { return hargaBeli; }
-    public void setHargaBeli(BigDecimal hargaBeli) { this.hargaBeli = hargaBeli; }
+    public String getNamaBarang() { return namaBarang; }
+    public void setNamaBarang(String namaBarang) { this.namaBarang = namaBarang; }
 
     public BigDecimal getHargaJual() { return hargaJual; }
     public void setHargaJual(BigDecimal hargaJual) { this.hargaJual = hargaJual; }
@@ -54,7 +40,4 @@ public class SukuCadang {
 
     public int getStokMinimum() { return stokMinimum; }
     public void setStokMinimum(int stokMinimum) { this.stokMinimum = stokMinimum; }
-
-    public LocalDateTime getDiperbaruiPada() { return diperbaruiPada; }
-    public void setDiperbaruiPada(LocalDateTime diperbaruiPada) { this.diperbaruiPada = diperbaruiPada; }
 }

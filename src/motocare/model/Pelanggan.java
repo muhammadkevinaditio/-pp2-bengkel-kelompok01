@@ -1,26 +1,21 @@
 package motocare.model;
 
-import java.time.LocalDateTime;
-
 public class Pelanggan {
     private int id;
     private String nama;
-    private String noHp;
-    private String platNomor;
+    private String noTelepon;
+    private String noPolisi;
     private String tipeMotor;
-    private LocalDateTime dibuatPada;
 
     public Pelanggan() {
     }
 
-    public Pelanggan(int id, String nama, String noHp, String platNomor,
-                     String tipeMotor, LocalDateTime dibuatPada) {
+    public Pelanggan(int id, String nama, String noTelepon, String noPolisi, String tipeMotor) {
         this.id = id;
         this.nama = nama;
-        this.noHp = noHp;
-        this.platNomor = platNomor;
+        this.noTelepon = noTelepon;
+        this.noPolisi = noPolisi;
         this.tipeMotor = tipeMotor;
-        this.dibuatPada = dibuatPada;
     }
 
     public int getId() { return id; }
@@ -29,15 +24,12 @@ public class Pelanggan {
     public String getNama() { return nama; }
     public void setNama(String nama) { this.nama = nama; }
 
-    public String getNoHp() { return noHp; }
-    public void setNoHp(String noHp) { this.noHp = noHp; }
+    public String getNoTelepon() { return noTelepon; }
+    public void setNoTelepon(String noTelepon) { this.noTelepon = noTelepon; }
 
-    public String getPlatNomor() { return platNomor; }
-    public void setPlatNomor(String platNomor) { this.platNomor = platNomor; }
+    public String getNoPolisi() { return noPolisi; }
+    public void setNoPolisi(String noPolisi) { this.noPolisi = noPolisi; }
 
     public String getTipeMotor() { return tipeMotor; }
     public void setTipeMotor(String tipeMotor) { this.tipeMotor = tipeMotor; }
-
-    public LocalDateTime getDibuatPada() { return dibuatPada; }
-    public void setDibuatPada(LocalDateTime dibuatPada) { this.dibuatPada = dibuatPada; }
 }
