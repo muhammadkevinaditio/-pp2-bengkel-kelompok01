@@ -11,5 +11,4 @@ public interface PenggunaDao {
     Pengguna insert(Pengguna pengguna);
     boolean update(Pengguna pengguna);
     boolean updatePassword(int id, String passwordHash);
-    boolean updateAktif(int id, boolean aktif);
 }
