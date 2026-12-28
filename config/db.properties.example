@@ -1,0 +1,3 @@
+db.url=jdbc:mysql://localhost:3306/db_motocare?serverTimezone=Asia/Jakarta&useSSL=false
+db.username=root
+db.password=
