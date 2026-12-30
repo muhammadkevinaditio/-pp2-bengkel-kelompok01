@@ -147,6 +147,39 @@ public final class ReportPrinter {
         return sb.toString();
     }
 
+    public static String cetakLaporanStokMenipis(List<SukuCadang> daftarStokMenipis) {
+        List<SukuCadang> rows = (daftarStokMenipis == null) ? Collections.emptyList() : daftarStokMenipis;
+
+        StringBuilder sb = new StringBuilder();
+        sb.append(GARIS_LAPORAN).append('\n');
+        sb.append("LAPORAN STOK SUKU CADANG MENIPIS - MOTOCARE\n");
+        sb.append("Dicetak : ").append(formatTanggal(LocalDateTime.now())).append('\n');
+        sb.append(GARIS_LAPORAN).append('\n');
+        sb.append(String.format("%-12s %-30s %8s %10s %12s%n",
+            "Kode", "Nama Barang", "Stok", "Minimum", "Status"));
+        sb.append(GARIS_LAPORAN_TIPIS).append('\n');
+
+        if (rows.isEmpty()) {
+            sb.append("  (Semua stok suku cadang dalam kondisi aman)\n");
+        } else {
+            for (SukuCadang sc : rows) {
+                String status = (sc.getStok() == 0) ? "HABIS" : "MENIPIS";
+                sb.append(String.format("%-12s %-30s %8d %10d %12s%n",
+                    potong(sc.getKodeBarang(), 12),
+                    potong(sc.getNamaBarang(), 30),
+                    sc.getStok(),
+                    sc.getStokMinimum(),
+                    status
+                ));
+            }
+        }
+
+        sb.append(GARIS_LAPORAN_TIPIS).append('\n');
+        sb.append(String.format("Total Item Perlu Restok : %d%n", rows.size()));
+        sb.append(GARIS_LAPORAN).append('\n');
+        return sb.toString();
+    }
+
     public static String formatRupiah(BigDecimal amount) {
         BigDecimal safe = (amount == null) ? BigDecimal.ZERO : amount;
         DecimalFormatSymbols symbols = new DecimalFormatSymbols();
