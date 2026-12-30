@@ -95,6 +95,58 @@ public final class ReportPrinter {
         return sb.toString();
     }
 
+    public static String cetakLaporanTransaksi(List<Servis> daftarServis,
+                                               Map<Integer, Pelanggan> pelangganMap,
+                                               String judulPeriode) {
+        List<Servis> rows = (daftarServis == null) ? Collections.emptyList() : daftarServis;
+        Map<Integer, Pelanggan> mapPelanggan = (pelangganMap == null) ? Collections.emptyMap() : pelangganMap;
+        String periode = (judulPeriode == null || judulPeriode.trim().isEmpty()) ? "Semua Data" : judulPeriode.trim();
+
+        StringBuilder sb = new StringBuilder();
+        sb.append(GARIS_LAPORAN).append('\n');
+        sb.append("LAPORAN TRANSAKSI SERVIS - MOTOCARE\n");
+        sb.append("Periode : ").append(periode).append('\n');
+        sb.append("Dicetak : ").append(formatTanggal(LocalDateTime.now())).append('\n');
+        sb.append(GARIS_LAPORAN).append('\n');
+        sb.append(String.format("%-20s %-12s %-16s %-12s %16s%n",
+            "No. Servis", "No. Polisi", "Tgl. Masuk", "Pembayaran", "Total Biaya"));
+        sb.append(GARIS_LAPORAN_TIPIS).append('\n');
+
+        BigDecimal totalPendapatanLunas = BigDecimal.ZERO;
+        int jumlahLunas = 0;
+        int jumlahBelumLunas = 0;
+
+        if (rows.isEmpty()) {
+            sb.append("  (Belum ada data transaksi servis)\n");
+        } else {
+            for (Servis s : rows) {
+                Pelanggan p = mapPelanggan.get(s.getPelangganId());
+                String noPolisi = (p != null) ? p.getNoPolisi() : "ID #" + s.getPelangganId();
+                BigDecimal total = (s.getTotalBiaya() == null) ? BigDecimal.ZERO : s.getTotalBiaya();
+                if ("LUNAS".equalsIgnoreCase(s.getStatusBayar())) {
+                    totalPendapatanLunas = totalPendapatanLunas.add(total);
+                    jumlahLunas++;
+                } else {
+                    jumlahBelumLunas++;
+                }
+                sb.append(String.format("%-20s %-12s %-16s %-12s %16s%n",
+                    potong(s.getNoServis(), 20),
+                    potong(noPolisi, 12),
+                    formatTanggal(s.getTanggalMasuk()),
+                    potong(s.getStatusBayar(), 12),
+                    formatRupiah(total)
+                ));
+            }
+        }
+
+        sb.append(GARIS_LAPORAN_TIPIS).append('\n');
+        sb.append(String.format("Total Transaksi        : %d (LUNAS: %d | BELUM_LUNAS: %d)%n",
+            rows.size(), jumlahLunas, jumlahBelumLunas));
+        sb.append(String.format("Total Pendapatan Lunas : %s%n", formatRupiah(totalPendapatanLunas)));
+        sb.append(GARIS_LAPORAN).append('\n');
+        return sb.toString();
+    }
+
     public static String formatRupiah(BigDecimal amount) {
         BigDecimal safe = (amount == null) ? BigDecimal.ZERO : amount;
         DecimalFormatSymbols symbols = new DecimalFormatSymbols();
