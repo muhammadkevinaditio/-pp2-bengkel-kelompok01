@@ -1,6 +1,10 @@
 package motocare.report;
 
+import java.io.IOException;
 import java.math.BigDecimal;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Path;
 import java.text.DecimalFormat;
 import java.text.DecimalFormatSymbols;
 import java.time.LocalDateTime;
@@ -11,6 +15,7 @@ import java.util.Map;
 import motocare.model.DetailServis;
 import motocare.model.Pelanggan;
 import motocare.model.Pengguna;
+import motocare.model.Restok;
 import motocare.model.Servis;
 import motocare.model.SukuCadang;
 
@@ -178,6 +183,66 @@ public final class ReportPrinter {
         sb.append(String.format("Total Item Perlu Restok : %d%n", rows.size()));
         sb.append(GARIS_LAPORAN).append('\n');
         return sb.toString();
+    }
+
+    public static String cetakLaporanRestok(List<Restok> daftarRestok,
+                                            Map<Integer, SukuCadang> sukuCadangMap,
+                                            Map<Integer, Pengguna> penggunaMap) {
+        List<Restok> rows = (daftarRestok == null) ? Collections.emptyList() : daftarRestok;
+        Map<Integer, SukuCadang> mapBarang = (sukuCadangMap == null) ? Collections.emptyMap() : sukuCadangMap;
+        Map<Integer, Pengguna> mapPengguna = (penggunaMap == null) ? Collections.emptyMap() : penggunaMap;
+
+        StringBuilder sb = new StringBuilder();
+        sb.append(GARIS_LAPORAN).append('\n');
+        sb.append("LAPORAN RIWAYAT RESTOK SUKU CADANG - MOTOCARE\n");
+        sb.append("Dicetak : ").append(formatTanggal(LocalDateTime.now())).append('\n');
+        sb.append(GARIS_LAPORAN).append('\n');
+        sb.append(String.format("%-20s %-16s %-18s %6s %16s%n",
+            "No. Restok", "Tgl. Restok", "Suku Cadang", "Masuk", "Total Beli"));
+        sb.append(GARIS_LAPORAN_TIPIS).append('\n');
+
+        BigDecimal totalPengeluaran = BigDecimal.ZERO;
+        if (rows.isEmpty()) {
+            sb.append("  (Belum ada riwayat restok suku cadang)\n");
+        } else {
+            for (Restok r : rows) {
+                SukuCadang sc = mapBarang.get(r.getSukuCadangId());
+                String namaBarang = (sc != null) ? sc.getNamaBarang() : "ID #" + r.getSukuCadangId();
+                Pengguna petugas = mapPengguna.get(r.getPenggunaId());
+                BigDecimal totalBeli = (r.getTotalBeli() == null) ? BigDecimal.ZERO : r.getTotalBeli();
+                totalPengeluaran = totalPengeluaran.add(totalBeli);
+
+                sb.append(String.format("%-20s %-16s %-18s %6d %16s%n",
+                    potong(r.getNoRestok(), 20),
+                    formatTanggal(r.getTanggalRestok()),
+                    potong(namaBarang, 18),
+                    r.getJumlahMasuk(),
+                    formatRupiah(totalBeli)
+                ));
+                sb.append(String.format("   Supplier: %s | Petugas: %s%n",
+                    potong(r.getSupplier(), 30),
+                    potong(formatPetugas(petugas, r.getPenggunaId()), 25)
+                ));
+            }
+        }
+
+        sb.append(GARIS_LAPORAN_TIPIS).append('\n');
+        sb.append(String.format("Total Transaksi Restok : %d%n", rows.size()));
+        sb.append(String.format("Total Pembelian Restok : %s%n", formatRupiah(totalPengeluaran)));
+        sb.append(GARIS_LAPORAN).append('\n');
+        return sb.toString();
+    }
+
+    public static Path simpanKeFile(String konten, Path pathTujuan) throws IOException {
+        if (pathTujuan == null) {
+            throw new IllegalArgumentException("Path tujuan file tidak boleh null.");
+        }
+        Path parent = pathTujuan.toAbsolutePath().getParent();
+        if (parent != null) {
+            Files.createDirectories(parent);
+        }
+        Files.writeString(pathTujuan, (konten == null) ? "" : konten, StandardCharsets.UTF_8);
+        return pathTujuan;
     }
 
     public static String formatRupiah(BigDecimal amount) {
